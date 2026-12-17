@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Partners · Mahoney Dojo Systems</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.group{margin-bottom:clamp(36px,5vw,56px)}
+.group>h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ptn{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.mark{width:52px;height:52px;border-radius:14px;background:var(--indigo);color:#fff;display:grid;place-items:center;font:900 20px "Zen Kaku Gothic New",sans-serif}
+.ptn:nth-child(3n+2) .mark{background:var(--coral);color:#1a0e08}
+.ptn:nth-child(3n) .mark{background:var(--indigo2)}
+.ptn h3{font-size:19px}
+.ptn small{color:var(--soft);font-size:15px}
+.ptn p{margin:0;color:var(--soft);font-size:16px}
+.ptn .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.ptn .acts a,.ptn .acts button{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none}
+.cta{background:var(--coral);color:#1a0e08;border-radius:24px;padding:clamp(24px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{font-size:clamp(24px,3vw,32px)}
+.cta p{margin:8px 0 0;max-width:52ch}
+.cta .btn{background:#1a0e08;color:#fff}
+.status{font-size:15px;color:var(--soft);margin-top:10px;min-height:1.4em}
+</style>
+</head>
+<body>
+<header class="top band pagehead">
+  <nav aria-label="Main">
+    <a class="logo" href="./">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff6b45"/><path d="M7 15h20l-2 4H9z" fill="#1f2a5c"/><path d="M14 19l-3 8M20 19l3 8" stroke="#1f2a5c" stroke-width="3" stroke-linecap="round"/></svg>
+      Mahoney Dojo Systems
+    </a>
+    <ul>
+      <li><a href="./">Home</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="partners.html" aria-current="page">Partners</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="wrap">
+    <h1>Schools, sponsors and partners</h1>
+    <p>The martial arts schools I have built systems for, and the businesses that support the work.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="panel" id="composer" hidden style="margin-bottom:40px">
+      <h3 id="ctitle" style="margin-bottom:16px">Add a partner</h3>
+      <form id="form">
+        <div class="row2">
+          <div class="field"><label for="fname">Name</label><input id="fname" required maxlength="100"></div>
+          <div class="field"><label for="ftype">Type</label><select id="ftype"><option>School</option><option>Sponsor</option><option>Partner</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="floc">Location</label><input id="floc" maxlength="100"></div>
+          <div class="field"><label for="furl">Website</label><input id="furl" type="url" placeholder="https://"></div>
+        </div>
+        <div class="field"><label for="fnote">Short description</label><input id="fnote" maxlength="200"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" type="submit" id="save">Add partner</button>
+          <button class="btn ghost small" type="button" id="cancel" hidden>Cancel edit</button>
+        </div>
+        <div class="status" id="status" role="status"></div>
+      </form>
+    </div>
+
+    <div id="list"><p class="note">Loading partners…</p></div>
+
+    <div class="cta">
+      <div>
+        <h2>Want to partner or sponsor?</h2>
+        <p>If your business serves martial arts schools, gym owners or their families, I would love to talk.</p>
+      </div>
+      <a class="btn" href="./#contact">Get in touch</a>
+    </div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Mahoney Dojo Systems · Christina Mahoney</span>
+    <span>Baltimore, Maryland · Remote everywhere</span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groups=[['School','Schools I have worked with'],['Sponsor','Sponsors'],['Partner','Partners']];
+const initials=n=>String(n||'').replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+let items=[],canEdit=false,editing=null,db=null,loaded=false;
+
+function render(){
+  if(!loaded)return;
+  const html=groups.map(([k,label])=>{
+    const g=items.filter(i=>i.type===k);
+    if(!g.length){
+      if(k==='School')return '';
+      return `<section class="group"><h2>${esc(label)}</h2><div class="empty"><h3>Spots open</h3><p>${k==='Sponsor'?'Sponsors will be listed here.':'Partner businesses will be listed here.'}</p></div></section>`;
+    }
+    return `<section class="group"><h2>${esc(label)}</h2><div class="grid">${g.map(i=>`
+      <div class="ptn">
+        <div class="mark" aria-hidden="true">${esc(initials(i.name))}</div>
+        <h3>${esc(i.name)}</h3>
+        ${i.location?`<small>${esc(i.location)}</small>`:''}
+        ${i.note?`<p>${esc(i.note)}</p>`:''}
+        <div class="acts">
+          ${/^https:\/\//.test(i.url||'')?`<a href="${esc(i.url)}" target="_blank" rel="noopener">Visit site</a>`:''}
+          ${canEdit?`<button type="button" data-edit="${esc(i.id)}">Edit</button><button type="button" data-del="${esc(i.id)}">Remove</button>`:''}
+        </div>
+      </div>`).join('')}</div></section>`;
+  }).join('');
+  $('list').innerHTML=html||`<div class="empty"><h3>Partners coming soon</h3><p>${canEdit?'Use the form above to add the first one.':'Check back soon.'}</p></div>`;
+}
+function resetForm(){editing=null;$('form').reset();$('ctitle').textContent='Add a partner';$('save').textContent='Add partner';$('cancel').hidden=true}
+
+$('list').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+  if(ed){const i=items.find(x=>x.id===ed.dataset.edit);if(!i)return;editing=i.id;
+    $('fname').value=i.name||'';$('ftype').value=i.type||'School';$('floc').value=i.location||'';$('furl').value=i.url||'';$('fnote').value=i.note||'';
+    $('ctitle').textContent='Edit partner';$('save').textContent='Save changes';$('cancel').hidden=false;$('composer').scrollIntoView({behavior:'smooth'});return}
+  if(dl){
+    if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to remove';return}
+    try{await db.collection('partners').doc(dl.dataset.del).delete()}catch(err){dl.textContent='Could not remove'}
+  }
+});
+$('cancel').addEventListener('click',resetForm);
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db)return;
+  const data={name:$('fname').value.trim(),type:$('ftype').value,location:$('floc').value.trim(),url:$('furl').value.trim(),note:$('fnote').value.trim()};
+  if(!data.name)return;
+  $('save').disabled=true;$('status').textContent='Saving…';
+  try{
+    if(editing){const prev=items.find(x=>x.id===editing)||{};await db.collection('partners').doc(editing).set({...data,order:prev.order??Date.now()})}
+    else{await db.collection('partners').add({...data,order:Date.now()})}
+    $('status').textContent=editing?'Changes saved.':'Partner added.';resetForm();
+  }catch(err){$('status').textContent='That did not save. You may not have permission to edit this page.'}
+  $('save').disabled=false;
+});
+
+fetch('partners.json',{cache:'no-store'}).then(r=>r.ok?r.json():{partners:[]}).catch(()=>({partners:[]})).then(d=>{
+  items=(Array.isArray(d.partners)?d.partners:[]).map((x,i)=>({id:'x'+i,...x}));
+  loaded=true;render();
+});
+}
+</script>
+</body>
+</html>

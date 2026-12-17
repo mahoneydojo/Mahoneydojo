@@ -1,0 +1,45 @@
+backend:
+  name: github
+  repo: mahoneydojo/mahoneydojo
+  branch: main
+  site_domain: mahoneydojo.com
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "site"
+    label: "Website content"
+    files:
+      - name: "blog"
+        label: "Blog posts"
+        file: "posts.json"
+        format: "json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            label_singular: "post"
+            summary: "{{fields.date}} · {{fields.title}}"
+            add_to_top: true
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Type", name: "category", widget: "select", options: ["Project", "How to", "Idea"], default: "Project" }
+              - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "MM/DD/YYYY", time_format: false }
+              - { label: "Post", name: "body", widget: "text", hint: "Leave a blank line between paragraphs." }
+      - name: "partners"
+        label: "Partners and sponsors"
+        file: "partners.json"
+        format: "json"
+        fields:
+          - label: "Partners"
+            name: "partners"
+            widget: "list"
+            label_singular: "partner"
+            summary: "{{fields.type}} · {{fields.name}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Type", name: "type", widget: "select", options: ["School", "Sponsor", "Partner"], default: "Sponsor" }
+              - { label: "Location", name: "location", widget: "string", required: false }
+              - { label: "Short description", name: "note", widget: "string", required: false }
+              - { label: "Website", name: "url", widget: "string", required: false, hint: "Starts with https://" }

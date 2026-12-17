@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blog · Mahoney Dojo Systems</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.post{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);margin-bottom:18px}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;color:var(--soft);font-size:15px}
+.post h2{font-size:clamp(24px,3vw,32px)}
+.post .body p{margin:14px 0 0;max-width:70ch}
+.post .body.clip p:nth-child(n+3){display:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acts button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Instrument Sans",sans-serif;cursor:pointer}
+.side h3{margin-bottom:10px}
+.side ul{margin:0;padding-left:18px;color:var(--soft);font-size:16px}
+#composer[hidden]{display:none}
+.status{font-size:15px;color:var(--soft);margin-top:10px;min-height:1.4em}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top band pagehead">
+  <nav aria-label="Main">
+    <a class="logo" href="./">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff6b45"/><path d="M7 15h20l-2 4H9z" fill="#1f2a5c"/><path d="M14 19l-3 8M20 19l3 8" stroke="#1f2a5c" stroke-width="3" stroke-linecap="round"/></svg>
+      Mahoney Dojo Systems
+    </a>
+    <ul>
+      <li><a href="./">Home</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="partners.html">Partners</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="wrap">
+    <h1>Notes from the back office</h1>
+    <p>Projects I am building, how to guides for gym owners and front desk teams, and ideas worth trying in your school.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap layout">
+    <div>
+      <div class="panel" id="composer" hidden style="margin-bottom:28px">
+        <h3 id="ctitle" style="margin-bottom:16px">Write a new post</h3>
+        <form id="form">
+          <div class="field"><label for="ptitle">Title</label><input id="ptitle" required maxlength="140"></div>
+          <div class="row2">
+            <div class="field"><label for="pcat">Type</label><select id="pcat"><option>Project</option><option>How to</option><option>Idea</option></select></div>
+            <div class="field"><label for="pdate">Date</label><input id="pdate" type="date" required></div>
+          </div>
+          <div class="field"><label for="pbody">Post</label><textarea id="pbody" required placeholder="Leave a blank line between paragraphs."></textarea></div>
+          <div class="acts" style="margin-top:0">
+            <button class="btn" type="submit" id="save">Publish post</button>
+            <button class="btn ghost small" type="button" id="cancel" hidden>Cancel edit</button>
+          </div>
+          <div class="status" id="status" role="status"></div>
+        </form>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter posts"></div>
+      <div id="list"><p class="note">Loading posts…</p></div>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <h3>What you will find here</h3>
+        <ul>
+          <li><b>Projects</b>: automations and systems I am building, start to finish.</li>
+          <li><b>How to</b>: step by step guides you can copy for your own school.</li>
+          <li><b>Ideas</b>: quick thoughts on retention, client services and running a gym.</li>
+        </ul>
+        <p style="margin:18px 0 0"><a class="btn small" href="./#contact">Work with me</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Mahoney Dojo Systems · Christina Mahoney</span>
+    <span>Baltimore, Maryland · Remote everywhere</span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmt=s=>{const [y,m,d]=String(s||'').split('-');return y&&m&&d?`${m}/${d}/${y}`:''};
+const cats=['All','Project','How to','Idea'];
+const chipCls={'Project':'','How to':'c','Idea':'g'};
+let posts=[],filter='All',canEdit=false,editing=null,open=new Set(),db=null,loaded=false;
+
+function renderFilters(){
+  $('filters').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===filter}" data-f="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function render(){
+  if(!loaded)return;
+  const shown=posts.filter(p=>filter==='All'||p.category===filter);
+  if(!shown.length){
+    $('list').innerHTML=`<div class="empty"><h3>${posts.length?'No posts of this type yet':'First post coming soon'}</h3><p>${canEdit?'Use the form above to publish your first post.':'Check back for projects, how to guides and ideas.'}</p></div>`;
+    return;
+  }
+  $('list').innerHTML=shown.map(p=>{
+    const paras=String(p.body||'').split(/\n\s*\n/).filter(Boolean);
+    const long=paras.length>2;
+    const isOpen=open.has(p.id);
+    return `<article class="post" id="post-${esc(p.id)}">
+      <div class="meta"><span class="chip ${chipCls[p.category]||''}">${esc(p.category)}</span><span>${esc(fmt(p.date))}</span></div>
+      <h2>${esc(p.title)}</h2>
+      <div class="body ${long&&!isOpen?'clip':''}">${paras.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+      <div class="acts">
+        ${long?`<button type="button" data-open="${esc(p.id)}">${isOpen?'Show less':'Read more'}</button>`:''}
+        ${canEdit?`<button type="button" data-edit="${esc(p.id)}">Edit</button><button type="button" data-del="${esc(p.id)}">Delete</button>`:''}
+      </div>
+    </article>`;
+  }).join('');
+}
+function resetForm(){
+  editing=null;$('form').reset();$('pdate').value=today();
+  $('ctitle').textContent='Write a new post';$('save').textContent='Publish post';$('cancel').hidden=true;
+}
+
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();render()});
+$('list').addEventListener('click',async e=>{
+  const o=e.target.closest('[data-open]'),ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+  if(o){const id=o.dataset.open;open.has(id)?open.delete(id):open.add(id);render();return}
+  if(ed){const p=posts.find(x=>x.id===ed.dataset.edit);if(!p)return;editing=p.id;
+    $('ptitle').value=p.title||'';$('pcat').value=p.category||'Project';$('pdate').value=p.date||today();$('pbody').value=p.body||'';
+    $('ctitle').textContent='Edit post';$('save').textContent='Save changes';$('cancel').hidden=false;$('composer').scrollIntoView({behavior:'smooth'});return}
+  if(dl){
+    if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';return}
+    try{await db.collection('posts').doc(dl.dataset.del).delete()}catch(err){dl.textContent='Could not delete'}
+  }
+});
+$('cancel').addEventListener('click',resetForm);
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db)return;
+  const data={title:$('ptitle').value.trim(),category:$('pcat').value,date:$('pdate').value,body:$('pbody').value.trim()};
+  if(!data.title||!data.body)return;
+  $('save').disabled=true;$('status').textContent='Saving…';
+  try{
+    if(editing){const prev=posts.find(x=>x.id===editing)||{};await db.collection('posts').doc(editing).set({...data,created:prev.created||Date.now()})}
+    else{await db.collection('posts').add({...data,created:Date.now()})}
+    $('status').textContent=editing?'Changes saved.':'Post published.';resetForm();
+  }catch(err){$('status').textContent='That did not save. You may not have permission to post here.'}
+  $('save').disabled=false;
+});
+
+renderFilters();resetForm();
+fetch('posts.json',{cache:'no-store'}).then(r=>r.ok?r.json():{posts:[]}).catch(()=>({posts:[]})).then(d=>{
+  posts=(Array.isArray(d.posts)?d.posts:[]).map((p,i)=>({id:'p'+i,...p,date:String(p.date||'').slice(0,10)}))
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  loaded=true;render();
+});
+}
+</script>
+</body>
+</html>

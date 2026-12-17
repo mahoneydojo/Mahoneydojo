@@ -1,0 +1,32 @@
+{
+  "partners": [
+    {
+      "name": "Crazy 88 MMA Elkridge",
+      "type": "School",
+      "location": "Elkridge, Maryland",
+      "note": "Automations, client services and technology across the school.",
+      "url": ""
+    },
+    {
+      "name": "Crazy 88 MMA Owings Mills",
+      "type": "School",
+      "location": "Owings Mills, Maryland",
+      "note": "Location management, client services and automations.",
+      "url": ""
+    },
+    {
+      "name": "Crazy 88 MMA Severna Park",
+      "type": "School",
+      "location": "Severna Park, Maryland",
+      "note": "Client services, retention and automations.",
+      "url": ""
+    },
+    {
+      "name": "Ivey League Mixed Martial Arts",
+      "type": "School",
+      "location": "Severna Park, Maryland",
+      "note": "Where it started. Now part of the Crazy 88 family.",
+      "url": ""
+    }
+  ]
+}
