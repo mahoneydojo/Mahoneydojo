@@ -6,14 +6,16 @@
 <title>Blog · Mahoney Dojo Systems</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.png">
+<meta property="og:image" content="https://mahoneydojo.com/banner.jpg">
 <style>
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px "Inter",sans-serif;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
-.pagehead{background:linear-gradient(rgba(31,42,92,.86),rgba(31,42,92,.94)),url(sweep.jpg) center 35%/cover}
+.pagehead{background:linear-gradient(rgba(13,16,14,.86),rgba(13,16,14,.94)),url(sweep.jpg) center 35%/cover}
 .cover{width:calc(100% + 2*clamp(20px,3vw,32px));max-width:none;margin:calc(-1*clamp(20px,3vw,32px)) calc(-1*clamp(20px,3vw,32px)) 20px;aspect-ratio:16/7;object-fit:cover;border-radius:20px 20px 0 0}
 .post{overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);margin-bottom:18px}
 .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;color:var(--soft);font-size:15px}
@@ -21,7 +23,7 @@
 .post .body p{margin:14px 0 0;max-width:70ch}
 .post .body.clip p:nth-child(n+3){display:none}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.acts button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Instrument Sans",sans-serif;cursor:pointer}
+.acts button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Inter",sans-serif;cursor:pointer}
 .side h3{margin-bottom:10px}
 .side ul{margin:0;padding-left:18px;color:var(--soft);font-size:16px}
 #composer[hidden]{display:none}
@@ -33,7 +35,7 @@
 <header class="top band pagehead">
   <nav aria-label="Main">
     <a class="logo" href="./">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff6b45"/><path d="M7 15h20l-2 4H9z" fill="#1f2a5c"/><path d="M14 19l-3 8M20 19l3 8" stroke="#1f2a5c" stroke-width="3" stroke-linecap="round"/></svg>
+      <img src="md-logo.png" width="38" height="38" alt="" style="border-radius:50%">
       Mahoney Dojo Systems
     </a>
     <ul>

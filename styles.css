@@ -1,53 +1,56 @@
 :root{color-scheme:light dark;
---bg:light-dark(#f6f3ec,#0f1326);--ink:light-dark(#141833,#eef0fa);--soft:light-dark(#4a4f6b,#b5bad3);
---indigo:#1f2a5c;--indigo2:#2c3a7a;--coral:#ff6b45;--paper:light-dark(#ffffff,#171c35);--line:light-dark(#e2ddd0,#2a3054);
---step:light-dark(#2c3a7a,#8f9be0)}
+--bg:light-dark(#f7f4ec,#0c0f0d);--ink:light-dark(#111513,#eef2ee);--soft:light-dark(#4f5a55,#b3c0ba);
+--indigo:#0d100e;--indigo2:#1a211d;--coral:#0f7a5c;--paper:light-dark(#fffdf7,#151a17);--line:light-dark(#e2ded2,#26302b);--sage:light-dark(#e2ebe3,#141c18);
+--step:light-dark(#0f7a5c,#6fc2a3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:"Zen Kaku Gothic New","Instrument Sans",sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,5.2vw,58px);font-weight:900}
-h2{font-size:clamp(30px,4vw,44px);font-weight:900}
-h3{font-size:20px;font-weight:700}
+h1,h2,h3{font-family:"Unbounded","Inter",sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.2vw,50px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3.1vw,36px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600}
 a{color:inherit}
 .band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--soft);max-width:62ch;margin:14px 0 0}
 
 /* header */
-.top{background:var(--indigo);color:#f4f2ff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.top,footer{background-color:var(--indigo);background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="96" height="96"%3E%3Cg fill="none" stroke="%231f9a73" stroke-opacity=".10" stroke-width="1.6"%3E%3Cpath d="M16.2 30.5A15.6 15.6 0 0 1 39.6 17.0A15.6 15.6 0 0 1 16.2 30.5M24.0 17.0A15.6 15.6 0 0 1 24.0 44.0A15.6 15.6 0 0 1 24.0 17.0M31.8 30.5A15.6 15.6 0 0 1 8.4 17.0A15.6 15.6 0 0 1 31.8 30.5M64.2 78.5A15.6 15.6 0 0 1 87.6 65.0A15.6 15.6 0 0 1 64.2 78.5M72.0 65.0A15.6 15.6 0 0 1 72.0 92.0A15.6 15.6 0 0 1 72.0 65.0M79.8 78.5A15.6 15.6 0 0 1 56.4 65.0A15.6 15.6 0 0 1 79.8 78.5"/%3E%3Ccircle cx="24" cy="26" r="9"/%3E%3Ccircle cx="72" cy="74" r="9"/%3E%3C/g%3E%3C/svg%3E')}
+.top{color:#f3f6f4;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font:900 19px "Zen Kaku Gothic New",sans-serif;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px "Unbounded",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .logo svg{flex:none}
 nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:500;color:#dfe3ff}
-nav ul a:hover{background:#2c3a7a}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:500;color:#e4ece8}
+nav ul a:hover{background:#24302c}
 nav ul a[aria-current=page]{background:#fff;color:var(--indigo)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px "Instrument Sans",sans-serif;text-decoration:none;background:var(--coral);color:#1a0e08;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px "Inter",sans-serif;text-decoration:none;background:var(--coral);color:#fff;border:0;cursor:pointer}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 .btn.small{min-height:40px;padding:0 16px;font-size:15px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .pagehead{padding-bottom:clamp(40px,5vw,64px)}
 .pagehead h1{margin-top:clamp(32px,5vw,56px)}
-.pagehead p{color:#cdd2f2;font-size:19px;max-width:56ch;margin:16px 0 0}
+.pagehead p{color:#c9d6d0;font-size:19px;max-width:56ch;margin:16px 0 0}
 
 /* forms */
 label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
-input,select,textarea{width:100%;font:16px "Instrument Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input,select,textarea{width:100%;font:16px "Inter",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 textarea{min-height:180px;resize:vertical}
 .field{margin-bottom:16px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
 .note{color:var(--soft);font-size:15px}
 .chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--indigo);color:#fff}
-.chip.c{background:var(--coral);color:#1a0e08}
+.chip.c{background:var(--coral);color:#fff}
 .chip.g{background:var(--line);color:var(--ink)}
 .empty{text-align:center;padding:56px 20px;border:2px dashed var(--line);border-radius:20px;color:var(--soft)}
 .empty h3{color:var(--ink);margin-bottom:8px}
 
-footer{background:var(--indigo);color:#c3c8ea;font-size:15px}
+footer{background:var(--indigo);color:#b9c6c0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer.band{padding-block:28px}
 @media(max-width:820px){.row2{grid-template-columns:minmax(0,1fr)}}
+
+.sage{background:var(--sage)}
