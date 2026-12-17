@@ -77,6 +77,26 @@
 .more a:hover{border-color:var(--coral)}
 .more p{color:var(--soft);margin:6px 0 0;font-size:16px}
 @media(max-width:820px){.hgrid,.exp,.cgrid{grid-template-columns:minmax(0,1fr)}.flowcard{left:12px;bottom:-30px}}
+
+.optin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.optin ul{margin:18px 0 0;padding-left:20px;color:var(--soft)}
+.optin li{margin-bottom:6px}
+.optin form{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.optin fieldset{border:0;margin:0 0 16px;padding:0}
+.optin legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:44px}
+.opts input{width:auto;accent-color:var(--coral)}
+.hp{position:absolute;left:-9999px}
+.small{font-size:13px;color:var(--soft);margin:12px 0 0}
+@media(max-width:820px){.optin{grid-template-columns:minmax(0,1fr)}}
+
+.meet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.meet img{width:100%;max-width:300px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+.tag{display:inline-block;font:600 13px "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.meet p{max-width:62ch;margin:14px 0 0;color:var(--soft)}
+.meet p b{color:var(--ink)}
+@media(max-width:760px){.meet{grid-template-columns:minmax(0,1fr)}.meet img{max-width:220px}}
 </style>
 
 <header class="top band hero">
@@ -87,6 +107,7 @@
     </a>
     <ul>
       <li><a href="./" aria-current="page">Home</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="blog.html">Blog</a></li>
       <li><a href="partners.html">Partners</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -98,7 +119,7 @@
       <p>I build the automations, client services processes and back office that let owners and coaches spend their time on the mat, not in the inbox.</p>
       <div class="btns">
         <a class="btn" href="#contact">Book a free call</a>
-        <a class="btn ghost" href="#automations">See what I build</a>
+        <a class="btn ghost" href="#join">Get the playbook</a>
       </div>
     </div>
     <div class="shot">
@@ -112,6 +133,18 @@
 </header>
 
 <main>
+  <section class="band" id="about">
+    <div class="wrap meet">
+      <img src="chrissy.png" alt="Illustrated portrait of Chrissy Mahoney" width="300" height="300">
+      <div>
+        <span class="tag">A human touch in an AI driven world</span>
+        <h2>Meet Chrissy</h2>
+        <p>I've worked every seat in a martial arts school: kids coach, front desk, sales, location manager, and now client services and technology across multiple locations. I know what it takes to keep a school running, because I've been the one doing it.</p>
+        <p><b>My belief is simple. The people on the mat should be focused on the people on the mat.</b> Attendance, waivers, billing follow up, documentation and all the behind the scenes work shouldn't pull your staff away from your students. I take that off their plate, so every location runs the same way, every time.</p>
+        <p>I work best with multi-location schools that want consistency, and with owner operators who are still holding down another job and need full control of their business without being on site all day.</p>
+      </div>
+    </div>
+  </section>
   <section class="band" id="services">
     <div class="wrap">
       <h2>What I take off your plate</h2>
@@ -158,6 +191,39 @@
         <a href="blog.html"><h3>Read the blog</h3><p>Projects, how to guides and ideas from the front desk to the back office.</p></a>
         <a href="partners.html"><h3>Partners and sponsors</h3><p>The schools and businesses I work with.</p></a>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="join">
+    <div class="wrap optin">
+      <div>
+        <h2>Get the playbook</h2>
+        <p class="lede">Join the list for practical automations, scripts and systems built for martial arts schools. Be first in line when the online course opens.</p>
+        <ul>
+          <li>Real workflows you can copy, one email at a time</li>
+          <li>Early access and a launch discount on the course</li>
+          <li>No spam, unsubscribe anytime</li>
+        </ul>
+      </div>
+      <form name="optin" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-url">
+        <input type="hidden" name="form-name" value="optin">
+        <p class="hp"><label>Leave this empty <input name="company-url"></label></p>
+        <div class="row2">
+          <div class="field"><label for="oname">First name</label><input id="oname" name="name" autocomplete="given-name" required></div>
+          <div class="field"><label for="oemail">Email</label><input id="oemail" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="ogym">School or gym name (optional)</label><input id="ogym" name="gym"></div>
+        <fieldset>
+          <legend>I'm interested in</legend>
+          <div class="opts">
+            <label><input type="checkbox" name="interest" value="Online course waitlist" checked> The online course waitlist</label>
+            <label><input type="checkbox" name="interest" value="Newsletter"> Tips and automation ideas by email</label>
+            <label><input type="checkbox" name="interest" value="Free discovery call"> A free discovery call</label>
+          </div>
+        </fieldset>
+        <button class="btn" type="submit">Count me in</button>
+        <p class="small">Your info stays with Mahoney Dojo Systems and is never sold.</p>
+      </form>
     </div>
   </section>
 
