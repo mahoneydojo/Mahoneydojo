@@ -26,6 +26,7 @@ collections:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Type", name: "category", widget: "select", options: ["Project", "How to", "Idea"], default: "Project" }
               - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "MM/DD/YYYY", time_format: false }
+              - { label: "Cover photo", name: "image", widget: "image", required: false }
               - { label: "Post", name: "body", widget: "text", hint: "Leave a blank line between paragraphs." }
       - name: "partners"
         label: "Partners and sponsors"

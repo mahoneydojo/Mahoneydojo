@@ -1,3 +1,32 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "title": "Every missed call now gets a text back",
+      "category": "Project",
+      "date": "2026-12-17",
+      "image": "lobby.jpg",
+      "body": "When the front desk is on the mat teaching or helping a family check in, the phone rings out. For a martial arts school, a missed call is usually a parent asking about kids classes or someone ready to try a free class. If nobody calls them back that day, they call the next gym on the list.\n\nSo I built a missed call text back. Once a day, it pulls every missed call from the phone system and sends each caller a friendly text from our shared inbox. The text says sorry we missed you and asks one simple question, like whether they are interested in adult classes, kids classes, after school or summer camp.\n\nThe question matters. It turns a cold callback into a conversation the caller already started, and it tells us which location and program to route them to before anyone picks up the phone.\n\nVoicemails get read too. When a caller leaves a clear message, the reply answers it directly instead of sending the generic text, so nobody gets two messages. Anything sensitive, like a billing question or a complaint, skips the auto reply and lands with a person.\n\nThe result: every caller hears back the same day, and the desk starts each shift with warm conversations instead of a list of numbers to call."
+    },
+    {
+      "title": "How to send a welcome text and email the day someone joins",
+      "category": "How to",
+      "date": "2026-12-16",
+      "image": "purple-belt.jpg",
+      "body": "The first week is when new students decide whether they belong. A warm welcome on day one makes a real difference, and it should not depend on someone remembering to send it. Here is how I set ours up.\n\nStep 1: Pick the right trigger. Do not fire on signup. Fire when the first payment actually goes through. That way you never welcome someone whose enrollment fell apart at the desk.\n\nStep 2: Send the email first. It covers the basics: how to log into the member app, the welcome packet (one for kids, one for adults), and who to contact with questions.\n\nStep 3: Follow with a short text a few minutes later. It introduces you by name, tells them to check their email, and shows the email address it went to. If there is a typo in their address, they will catch it right away.\n\nStep 4: Keep the wording out of the automation. Put every template and link in a simple Google Sheet. When a packet changes or you want to tweak the tone, you edit the sheet, not the automation.\n\nStep 5: Handle families. One text per parent is plenty, even if they enrolled three kids. One email per student is fine, since each one has their own login.\n\nSmall details, but together they make a new family feel like they joined a school, not a billing system."
+    },
+    {
+      "title": "Every automation should tell you when it breaks",
+      "category": "Idea",
+      "date": "2026-12-15",
+      "image": "guard.jpg",
+      "body": "The scariest automation is not the one that fails. It is the one that fails quietly.\n\nA welcome text that stops sending, a past due reminder that skips a week, a confirmation text that never goes out. Nobody notices until a family says they never heard from you, and by then the damage is done.\n\nMy rule: every automation I build sends an urgent email the moment a step fails. The subject line names the automation, and the body says which step broke and why. It goes to a real inbox a real person reads, not a channel that gets muted.\n\nIt takes about five extra minutes per build, and it is the difference between a system you trust and one you have to babysit."
+    },
+    {
+      "title": "Confirmation texts are not one size fits all",
+      "category": "Idea",
+      "date": "2026-12-14",
+      "image": "gym-floor.jpg",
+      "body": "When we rolled out automatic class confirmation texts across three locations, the first instinct was to use one schedule everywhere. That would have been a mistake.\n\nEach location runs differently. One manager wanted a text the night before a first class and nothing more. Another wanted a same day text in the afternoon, plus an evening text for morning classes. A third wanted a weekly text on Sunday listing the student's day and time, then a reminder the night before.\n\nSo we built one setup per location, with the scripts in a shared sheet each manager can see. The automation reads the class time straight from the booking card, sends the text, and notes on the card that it went out.\n\nThe lesson: the person running the front desk knows their families better than any template. Build the system around them, and they will actually use it."
+    }
+  ]
 }
